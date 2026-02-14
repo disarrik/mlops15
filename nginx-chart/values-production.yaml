@@ -1,0 +1,23 @@
+replicaCount: 3
+
+image:
+  repository: nginx
+  tag: "1.27.3"
+
+resources:
+  enabled: true
+  limits:
+    cpu: "500m"
+    memory: "256Mi"
+  requests:
+    cpu: "250m"
+    memory: "128Mi"
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: nginx-prod.example.com
+      paths:
+        - path: /
+          pathType: Prefix
